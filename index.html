@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dosan Digital SpA – Digitalización y Capacitación Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0d2a6e;
+      --blue: #1565c0;
+      --cyan: #00b0d8;
+      --cyan-light: #40d0f0;
+      --white: #ffffff;
+      --gray-50: #f8fafc;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --gray-500: #64748b;
+      --gray-700: #334155;
+      --gray-900: #0f172a;
+      --gradient-brand: linear-gradient(135deg, var(--navy) 0%, var(--blue) 50%, var(--cyan) 100%);
+      --gradient-cyan: linear-gradient(90deg, var(--cyan) 0%, var(--cyan-light) 100%);
+      --shadow-md: 0 4px 16px rgba(13,42,110,0.12);
+      --shadow-lg: 0 8px 32px rgba(13,42,110,0.18);
+      --radius: 12px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--gray-700);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .nav-logo img {
+      height: 80px;
+      width: auto;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--gray-700);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--cyan); }
+
+    .nav-cta {
+      background: var(--gradient-brand);
+      color: var(--white) !important;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-weight: 600 !important;
+      font-size: 0.9rem !important;
+    }
+
+    .nav-cta:hover { opacity: 0.9; color: var(--white) !important; }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--navy);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--gradient-brand);
+      color: var(--white);
+      padding: 100px 5% 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .hero-content { position: relative; max-width: 800px; margin: 0 auto; }
+
+    .hero-logo {
+      background: white;
+      border-radius: 16px;
+      padding: 16px 32px;
+      display: inline-block;
+      margin-bottom: 36px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    }
+
+    .hero-logo img { height: 56px; width: auto; }
+
+    .hero h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span { color: var(--cyan-light); }
+
+    .hero p {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      opacity: 0.9;
+      max-width: 600px;
+      margin: 0 auto 40px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      padding: 14px 32px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all 0.25s;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+
+    .btn-white {
+      background: var(--white);
+      color: var(--navy);
+    }
+
+    .btn-white:hover { background: var(--gray-100); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+    .btn-outline-white {
+      background: transparent;
+      color: var(--white);
+      border-color: rgba(255,255,255,0.6);
+    }
+
+    .btn-outline-white:hover { background: rgba(255,255,255,0.1); transform: translateY(-2px); }
+
+    /* ── SECTION BASE ── */
+    section { padding: 80px 5%; }
+
+    .section-label {
+      display: inline-block;
+      background: linear-gradient(135deg, rgba(0,176,216,0.12), rgba(21,101,192,0.1));
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(21,101,192,0.15);
+    }
+
+    .section-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 700;
+      color: var(--gray-900);
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+
+    .section-title span { color: var(--blue); }
+
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--gray-500);
+      max-width: 600px;
+    }
+
+    /* ── SERVICES ── */
+    #servicios { background: var(--gray-50); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      border: 1px solid var(--gray-200);
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--gradient-cyan);
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+
+    .service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: transparent; }
+    .service-card:hover::before { transform: scaleX(1); }
+
+    .service-icon {
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, var(--navy), var(--cyan));
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .service-icon svg { width: 28px; height: 28px; fill: none; stroke: white; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .service-card h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--gray-900);
+      margin-bottom: 10px;
+    }
+
+    .service-card p { font-size: 0.95rem; color: var(--gray-500); }
+
+    /* ── CURSOS ── */
+    #cursos { background: var(--white); }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 28px;
+      margin-top: 48px;
+    }
+
+    .course-card {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--gray-200);
+      box-shadow: var(--shadow-md);
+      transition: all 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .course-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+
+    .course-header {
+      background: var(--gradient-brand);
+      padding: 32px 28px 24px;
+      color: var(--white);
+    }
+
+    .course-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.4);
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+    }
+
+    .course-header h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .course-header .subtitle {
+      font-size: 0.9rem;
+      opacity: 0.85;
+    }
+
+    .course-meta {
+      display: flex;
+      gap: 20px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0.95;
+    }
+
+    .meta-item svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .course-body { padding: 24px 28px 28px; flex: 1; display: flex; flex-direction: column; }
+
+    /* ── ACORDEÓN ── */
+    .accordion { margin-bottom: 16px; border: 1px solid var(--gray-200); border-radius: 10px; overflow: hidden; }
+
+    .accordion-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 16px;
+      background: var(--gray-50);
+      border: none;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--gray-900);
+      text-align: left;
+      transition: background 0.2s;
+      gap: 10px;
+    }
+
+    .accordion-btn:hover { background: var(--gray-100); }
+
+    .accordion-btn.open { background: linear-gradient(135deg, #e8f4fd, #dbeafe); color: var(--blue); border-bottom: 1px solid #bfdbfe; }
+
+    .acc-icon { width: 18px; height: 18px; flex-shrink: 0; transition: transform 0.3s; stroke: var(--gray-500); }
+    .accordion-btn.open .acc-icon { transform: rotate(180deg); stroke: var(--blue); }
+
+    .accordion-panel {
+      display: none;
+      padding: 16px 18px;
+      background: white;
+    }
+
+    .accordion-panel.open { display: block; }
+
+    .decree-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 6px;
+    }
+
+    .accordion-panel p {
+      font-size: 0.87rem;
+      color: var(--gray-700);
+      line-height: 1.55;
+    }
+
+    .topics-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .topics-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.87rem;
+      color: var(--gray-700);
+    }
+
+    .topics-list li::before {
+      content: '';
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      margin-top: 1px;
+      background: linear-gradient(135deg, var(--navy), var(--cyan));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 10px;
+    }
+
+    .course-price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+      padding-top: 20px;
+      border-top: 1px solid var(--gray-200);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .price-tag .label { font-size: 0.75rem; color: var(--gray-500); font-weight: 500; }
+
+    .price-tag .amount {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1;
+    }
+
+    .price-tag .currency { font-size: 1rem; font-weight: 600; }
+
+    .btn-enroll {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gradient-brand);
+      color: var(--white);
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: all 0.25s;
+    }
+
+    .btn-enroll:hover { opacity: 0.88; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(13,42,110,0.3); }
+
+    .btn-enroll svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* ── WHY US ── */
+    #nosotros { background: var(--gray-50); }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .why-card {
+      text-align: center;
+      padding: 32px 20px;
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid var(--gray-200);
+      transition: box-shadow 0.3s;
+    }
+
+    .why-card:hover { box-shadow: var(--shadow-lg); }
+
+    .why-num {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 800;
+      background: var(--gradient-brand);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+    }
+
+    .why-card h4 { font-weight: 700; color: var(--gray-900); margin-bottom: 8px; }
+    .why-card p { font-size: 0.88rem; color: var(--gray-500); }
+
+    /* ── CONTACT ── */
+    #contacto {
+      background: var(--gradient-brand);
+      color: var(--white);
+    }
+
+    .contact-wrapper {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .contact-info .section-label { background: rgba(255,255,255,0.15); color: white; border-color: rgba(255,255,255,0.3); }
+
+    .contact-info .section-title { color: var(--white); }
+
+    .contact-info .section-sub { color: rgba(255,255,255,0.8); }
+
+    .contact-details { margin-top: 32px; display: flex; flex-direction: column; gap: 18px; }
+
+    .contact-detail-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.9);
+    }
+
+    .contact-detail-item svg { width: 20px; height: 20px; fill: none; stroke: var(--cyan-light); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+    .contact-form {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 16px;
+      padding: 36px 32px;
+    }
+
+    .form-group { margin-bottom: 18px; }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 7px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 9px;
+      padding: 12px 14px;
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.93rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(255,255,255,0.45); }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--cyan-light); }
+
+    .form-group select option { color: var(--gray-900); background: var(--white); }
+
+    .form-group textarea { resize: vertical; min-height: 100px; }
+
+    .form-submit {
+      width: 100%;
+      background: var(--white);
+      color: var(--navy);
+      border: none;
+      padding: 14px 24px;
+      border-radius: 10px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.25s;
+      margin-top: 4px;
+    }
+
+    .form-submit:hover { background: var(--gray-100); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.2); }
+
+    .form-success {
+      display: none;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.4);
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      color: var(--white);
+      font-weight: 600;
+      margin-top: 12px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--gray-900);
+      color: rgba(255,255,255,0.65);
+      text-align: center;
+      padding: 32px 5%;
+      font-size: 0.88rem;
+    }
+
+    footer strong { color: var(--white); }
+
+    footer a { color: var(--cyan); text-decoration: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; flex-direction: column; gap: 0; }
+      .nav-links.open {
+        display: flex;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: white;
+        border-bottom: 1px solid var(--gray-200);
+        padding: 12px 0 20px;
+        box-shadow: var(--shadow-md);
+      }
+      .nav-links.open li { padding: 10px 5%; }
+      .hamburger { display: flex; }
+      .contact-wrapper { grid-template-columns: 1fr; gap: 36px; }
+      .hero { padding: 70px 5% 60px; }
+      .courses-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#inicio" class="nav-logo">
+      <img src="logo.png" alt="Dosan Digital SpA" />
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#cursos">Capacitación</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#contacto" class="nav-cta">Contáctanos</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menú" onclick="document.getElementById('navLinks').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-content">
+      <h1>Digitalización y <span>Capacitación</span><br/>para el mundo laboral</h1>
+      <p>Desarrollamos soluciones digitales a medida y ofrecemos cursos de actualización 100% online para profesionales en Chile.</p>
+      <div class="hero-buttons">
+        <a href="#servicios" class="btn btn-white">Nuestros Servicios</a>
+        <a href="#cursos" class="btn btn-outline-white">Ver Cursos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section id="servicios">
+    <div style="text-align:center; margin-bottom:8px;">
+      <span class="section-label">Qué hacemos</span>
+      <h2 class="section-title" style="margin:0 auto;">Soluciones <span>digitales</span> que transforman</h2>
+      <p class="section-sub" style="margin:12px auto 0;">Dos grandes áreas de acción para potenciar tu organización.</p>
+    </div>
+    <div class="services-grid">
+      <!-- Digitalización -->
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <h3>Digitalización de Procesos</h3>
+        <p>Analizamos, rediseñamos y automatizamos tus procesos operativos para eliminar el papel, reducir errores y ganar eficiencia desde el primer día.</p>
+      </div>
+      <!-- Apps Web -->
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <h3>Desarrollo de Aplicaciones Web</h3>
+        <p>Plataformas web responsivas, paneles de control, portales internos y sistemas de gestión hechos a medida según tu modelo de negocio.</p>
+      </div>
+      <!-- Apps Móviles -->
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+        </div>
+        <h3>Aplicaciones Móviles</h3>
+        <p>Apps nativas e híbridas para iOS y Android. Diseño centrado en el usuario, integración con APIs y acompañamiento post-lanzamiento.</p>
+      </div>
+      <!-- Capacitación -->
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <h3>Capacitación Online</h3>
+        <p>Cursos intensivos de 15 horas, 100% online, dictados en modalidad de semana intensiva (3 horas diarias). Acceso inmediato a Classroom al matricularte.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CURSOS -->
+  <section id="cursos">
+    <div style="text-align:center; margin-bottom:8px;">
+      <span class="section-label">Capacitación Online</span>
+      <h2 class="section-title" style="margin:0 auto;">Cursos <span>disponibles</span></h2>
+      <p class="section-sub" style="margin:12px auto 0;">Modalidad intensiva · 15 horas · 100% online · Acceso directo a Google Classroom</p>
+    </div>
+    <div class="courses-grid">
+
+      <!-- DECRETO 44 -->
+      <div class="course-card">
+        <div class="course-header">
+          <div class="course-badge">Disponible desde 1 feb 2027</div>
+          <h3>Decreto Supremo N°44: Gestión Preventiva de Riesgos Laborales</h3>
+          <p class="subtitle">Actualización obligatoria para prevencionistas de riesgos</p>
+          <div class="course-meta">
+            <span class="meta-item">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              15 horas
+            </span>
+            <span class="meta-item">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              1 semana intensiva
+            </span>
+            <span class="meta-item">
+              <svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><path d="M6 1v3M10 1v3M14 1v3"/></svg>
+              3 hrs/día · Lun–Vie
+            </span>
+          </div>
+        </div>
+        <div class="course-body">
+
+          <!-- Acordeón 1: Marco normativo -->
+          <div class="accordion">
+            <button class="accordion-btn" onclick="toggleAcc(this)" type="button">
+              <span>📋 Marco normativo y decretos reemplazados</span>
+              <svg class="acc-icon" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="accordion-panel">
+              <div class="decree-label">Reemplaza a</div>
+              <p><strong>DS N°40 (1969)</strong> sobre prevención de riesgos profesionales<br/><strong>DS N°54 (1969)</strong> sobre constitución y funcionamiento de los CPHS.<br/><br/>Publicado el 27 de julio de 2024, vigente desde el <strong>1 de febrero de 2025</strong>. Reglamenta el Título VII de la Ley N°16.744 y el Título I del Libro II del Código del Trabajo.</p>
+            </div>
+          </div>
+
+          <!-- Acordeón 2: Temario -->
+          <div class="accordion">
+            <button class="accordion-btn" onclick="toggleAcc(this)" type="button">
+              <span>📚 Temario del curso — 5 módulos</span>
+              <svg class="acc-icon" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="accordion-panel">
+              <ul class="topics-list">
+                <li><strong>Módulo 1:</strong>&nbsp;Marco legal y principios del DS 44 — alcance, enfoque de género y mejora continua</li>
+                <li><strong>Módulo 2:</strong>&nbsp;Matriz de Identificación de Peligros y Evaluación de Riesgos (MIPER) — metodología y actualización anual</li>
+                <li><strong>Módulo 3:</strong>&nbsp;Programa preventivo, EPP, Plan de Emergencias y registros obligatorios</li>
+                <li><strong>Módulo 4:</strong>&nbsp;CPHS, Delegado de SST y Departamento de Prevención de Riesgos</li>
+                <li><strong>Módulo 5:</strong>&nbsp;Riesgos psicosociales, violencia laboral, investigación de accidentes y sistema de gestión SST</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="course-price-row" style="margin-top: 20px;">
+            <div class="price-tag">
+              <div class="label">Valor del curso</div>
+              <div class="amount"><span class="currency">$</span>35.000</div>
+              <div style="font-size:0.75rem; color:var(--gray-500); margin-top:3px;">Pesos chilenos · IVA incluido</div>
+            </div>
+            <a href="#contacto" class="btn-enroll">
+              Inscribirme
+              <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRÓXIMOS CURSOS -->
+      <div class="course-card" style="border: 2px dashed var(--gray-200); box-shadow: none; background: var(--gray-50); align-items: center; justify-content: center; min-height: 420px;">
+        <div style="text-align: center; padding: 48px 32px;">
+          <div style="width:72px; height:72px; background: var(--gradient-brand); border-radius:50%; display:flex; align-items:center; justify-content:center; margin: 0 auto 24px;">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          </div>
+          <h3 style="font-family:'Poppins',sans-serif; font-size:1.2rem; font-weight:700; color:var(--gray-900); margin-bottom:12px;">Más cursos en camino</h3>
+          <p style="font-size:0.9rem; color:var(--gray-500); line-height:1.6; margin-bottom:24px;">Estamos preparando nuevas capacitaciones en seguridad laboral, liderazgo y transformación digital.<br/><br/>¡Contáctanos para saber cuándo se abren inscripciones!</p>
+          <a href="#contacto" class="btn-enroll" style="display:inline-flex;">
+            Notifícame
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- POR QUÉ NOSOTROS -->
+  <section id="nosotros">
+    <div style="text-align:center; margin-bottom:8px;">
+      <span class="section-label">¿Por qué Dosan Digital?</span>
+      <h2 class="section-title" style="margin:0 auto;">Comprometidos con tu <span>crecimiento</span></h2>
+      <p class="section-sub" style="margin:12px auto 0;">Una empresa chilena enfocada en resultados reales para organizaciones y profesionales.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-num">100%</div>
+        <h4>Online</h4>
+        <p>Cursos y desarrollo de proyectos completamente remotos, sin barreras geográficas.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">15h</div>
+        <h4>Cursos intensivos</h4>
+        <p>Formato de semana intensiva: 3 horas diarias durante 5 días, con certificación al final.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">DS44</div>
+        <h4>Actualización normativa</h4>
+        <p>Cursos alineados a la normativa vigente para que cumplas tus obligaciones profesionales.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">24/7</div>
+        <h4>Acceso a Classroom</h4>
+        <p>Al inscribirte recibes acceso inmediato a Google Classroom con todos los materiales del curso.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <div class="contact-wrapper">
+      <div class="contact-info">
+        <span class="section-label">Escríbenos</span>
+        <h2 class="section-title">¿Tienes preguntas o quieres inscribirte?</h2>
+        <p class="section-sub">Completa el formulario y te responderemos a la brevedad. También puedes contactarnos directamente.</p>
+        <div class="contact-details">
+          <div class="contact-detail-item">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <a href="mailto:dosandigital@gmail.com" style="color: rgba(255,255,255,0.9); text-decoration:none;">dosandigital@gmail.com</a>
+          </div>
+          <div class="contact-detail-item">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Chile
+          </div>
+          <div class="contact-detail-item">
+            <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            Capacitación 100% online · Apps Web y Móviles
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <form id="contactForm" onsubmit="handleSubmit(event)">
+          <div class="form-group">
+            <label for="nombre">Nombre completo *</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Correo electrónico *</label>
+            <input type="email" id="email" name="email" placeholder="tu@correo.cl" required />
+          </div>
+          <div class="form-group">
+            <label for="telefono">Teléfono</label>
+            <input type="tel" id="telefono" name="telefono" placeholder="+56 9 XXXX XXXX" />
+          </div>
+          <div class="form-group">
+            <label for="interes">Me interesa *</label>
+            <select id="interes" name="interes" required>
+              <option value="">Selecciona una opción</option>
+              <option value="curso-decreto44">Curso Decreto 44 (1 feb 2027)</option>
+              <option value="app-web">Desarrollo de Aplicación Web</option>
+              <option value="app-movil">Aplicación Móvil</option>
+              <option value="digitalizacion">Digitalización de Procesos</option>
+              <option value="otro">Otro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos en qué podemos ayudarte..."></textarea>
+          </div>
+          <button type="submit" class="form-submit">Enviar mensaje →</button>
+          <div class="form-success" id="formSuccess">
+            ✅ ¡Mensaje enviado! Te responderemos pronto a <strong id="successEmail"></strong>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2026–2027 <strong>Dosan Digital SpA</strong> · Todos los derechos reservados · Chile</p>
+    <p style="margin-top:8px;">Capacitación online · Desarrollo de Apps · Digitalización de Procesos</p>
+    <p style="margin-top:6px;"><a href="mailto:dosandigital@gmail.com">dosandigital@gmail.com</a></p>
+  </footer>
+
+  <script>
+    function toggleAcc(btn) {
+      const panel = btn.nextElementSibling;
+      const isOpen = btn.classList.contains('open');
+      btn.classList.toggle('open', !isOpen);
+      panel.classList.toggle('open', !isOpen);
+    }
+
+    const SHEET_URL = 'https://script.google.com/macros/s/AKfycbzeKXr_YFnHlvqEw5GK9cP9WEThyGhpWxk7vopQFslOu_9PR6PrtlDddinRPaJxzTUq/exec';
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      const form = e.target;
+      const nombre   = form.nombre.value.trim();
+      const email    = form.email.value.trim();
+      const telefono = form.telefono.value.trim();
+      const curso    = form.interes.value;
+      const mensaje  = form.mensaje.value.trim();
+
+      const btn = form.querySelector('.form-submit');
+      btn.textContent = 'Enviando...';
+      btn.disabled = true;
+
+      fetch(SHEET_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nombre, email, telefono, curso, mensaje })
+      })
+      .then(() => {
+        document.getElementById('successEmail').textContent = email;
+        const successEl = document.getElementById('formSuccess');
+        successEl.style.display = 'block';
+        form.reset();
+        btn.textContent = 'Enviar mensaje →';
+        btn.disabled = false;
+        setTimeout(() => { successEl.style.display = 'none'; }, 7000);
+      })
+      .catch(() => {
+        alert('Hubo un problema al enviar. Por favor escríbenos a dosandigital@gmail.com');
+        btn.textContent = 'Enviar mensaje →';
+        btn.disabled = false;
+      });
+    }
+
+    // Close nav on link click (mobile)
+    document.querySelectorAll('#navLinks a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('navLinks').classList.remove('open');
+      });
+    });
+  </script>
+
+</body>
+</html>
